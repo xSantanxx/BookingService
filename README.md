@@ -1,6 +1,6 @@
 # BookingService
 
-A FastAPI service for student registration and login, room bookings, and booking cancellation. It uses PostgreSQL for persistence, bcrypt password hashing, and bearer JWTs to protect booking operations.
+A FastAPI service for student registration and login, room bookings, and booking cancellation. It uses PostgreSQL for persistence, bcrypt password hashing, and bearer JWTs to protect booking operation[...]
 
 ## Features
 
@@ -20,7 +20,7 @@ A FastAPI service for student registration and login, room bookings, and booking
 
 ## Database setup
 
-The application expects a PostgreSQL database. The schema below is based on the project schema. Enable the `citext` extension before creating the tables, and create `rooms` before `bookings` to satisfy the foreign key.
+The application expects a PostgreSQL database. The schema below is based on the project schema. Enable the `citext` extension before creating the tables, and create `rooms` before `bookings` to satisf[...]
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS citext;
@@ -69,14 +69,14 @@ Do not commit real secrets or database passwords. The application reads these en
 
 ## Install and run
 
-The repository does not currently include a dependency lockfile or `requirements.txt`. Install the packages used by the application and its tests, then start the API from the repository root:
+Install the dependencies from `requirements.txt`, then start the API from the repository root:
 
 ```bash
-python -m pip install fastapi uvicorn 'pydantic[email]' 'passlib[bcrypt]' PyJWT 'psycopg[binary]' python-dotenv pytest httpx
+python -m pip install -r requirements.txt
 uvicorn mainSys:app --app-dir app --reload
 ```
 
-The database and environment variables must be available before starting the service. The connection-string f-strings in `app/mainSys.py` use nested single quotes; Python 3.12 supports this syntax, while earlier Python versions require changing the outer f-string quotes or constructing the connection string separately.
+The database and environment variables must be available before starting the service. The connection-string f-strings in `app/mainSys.py` use nested single quotes; Python 3.12 supports this syntax, wh[...]
 
 Once running, FastAPI's interactive API documentation is available at [`/docs`](http://127.0.0.1:8000/docs).
 
@@ -151,7 +151,7 @@ The requested capacity must not exceed the room's configured capacity. The curre
 
 ### List room bookings
 
-`GET /getBook` (requires a bearer token). The request body currently uses the same shape as booking requests; only `room_name` is used to find the room. A successful response includes the room's booked start and end times.
+`GET /getBook` (requires a bearer token). The request body currently uses the same shape as booking requests; only `room_name` is used to find the room. A successful response includes the room's booke[...]
 
 ## Tests
 

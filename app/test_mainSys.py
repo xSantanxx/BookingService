@@ -360,7 +360,7 @@ def test_create_book_overbook():
     
     payload = {"room_name": "room 1", "capacity": 3, "start_time" : "10:00", "end_time": "10:30"}
     response = client.post("/createBooking", json=payload, headers=headers)
-    assert response.status_code == 401
+    assert response.status_code == 409
     assert response.json() == {"detail": "This time slot isn't available"}
 
 def test_create_book_overbook_2():
@@ -377,5 +377,5 @@ def test_create_book_overbook_2():
     
     payload = {"room_name": "room 1", "capacity": 3, "start_time" : "9:00", "end_time": "11:00"}
     response = client.post("/createBooking", json=payload, headers=headers)
-    assert response.status_code == 401
+    assert response.status_code == 409
     assert response.json() == {"detail": "This time slot isn't available"}
